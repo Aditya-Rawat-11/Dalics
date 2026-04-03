@@ -1,0 +1,359 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Features — Dalics</title>
+<link rel="stylesheet" href="shared.css">
+<style>
+.feature-hero-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 60px;
+  align-items: start;
+  max-width: 1200px;
+  margin: 60px auto 0;
+}
+
+.feature-main-list { display: flex; flex-direction: column; gap: 20px; }
+
+.feature-big {
+  background: var(--navy2);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 28px;
+  cursor: pointer;
+  transition: all 0.25s;
+  border-left: 3px solid transparent;
+}
+.feature-big.active, .feature-big:hover {
+  border-left-color: var(--gold);
+  background: var(--navy3);
+}
+
+.fb-head { display: flex; align-items: center; gap: 16px; margin-bottom: 12px; }
+.fb-icon {
+  width: 44px; height: 44px;
+  border-radius: 10px;
+  background: var(--gold-dim);
+  border: 1px solid rgba(201,169,110,0.2);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 20px;
+}
+.fb-name { font-size: 16px; font-weight: 600; color: var(--white); }
+.fb-desc { font-size: 13px; color: var(--text2); line-height: 1.7; }
+
+.feature-detail {
+  background: var(--navy2);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 36px;
+  position: sticky;
+  top: 90px;
+}
+.fd-tag { margin-bottom: 16px; }
+.fd-title {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 34px;
+  font-weight: 600;
+  color: var(--white);
+  margin-bottom: 14px;
+}
+.fd-body { color: var(--text2); line-height: 1.85; margin-bottom: 24px; }
+
+.fd-checklist { list-style: none; display: flex; flex-direction: column; gap: 10px; }
+.fd-checklist li {
+  display: flex; align-items: flex-start; gap: 12px;
+  font-size: 14px; color: var(--text2);
+}
+.fd-checklist li::before {
+  content: '✓';
+  color: var(--green);
+  font-weight: 700;
+  flex-shrink: 0;
+  margin-top: 1px;
+}
+
+/* INTEGRATIONS */
+.integrations-grid {
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  gap: 16px;
+  margin-top: 48px;
+}
+.integration-tile {
+  background: var(--navy2);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 20px 12px;
+  text-align: center;
+  transition: border-color 0.2s;
+}
+.integration-tile:hover { border-color: rgba(201,169,110,0.3); }
+.int-icon { font-size: 26px; margin-bottom: 8px; }
+.int-name { font-size: 11px; color: var(--text3); font-family: 'JetBrains Mono', monospace; }
+
+/* COMPARISON TABLE */
+.compare-table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 48px;
+}
+.compare-table th {
+  text-align: left;
+  padding: 14px 20px;
+  font-size: 12px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: var(--text3);
+  border-bottom: 1px solid var(--border);
+  font-family: 'JetBrains Mono', monospace;
+}
+.compare-table th:not(:first-child) { text-align: center; }
+.compare-table td {
+  padding: 16px 20px;
+  border-bottom: 1px solid var(--border);
+  font-size: 14px;
+  color: var(--text2);
+}
+.compare-table td:not(:first-child) { text-align: center; }
+.compare-table tr:last-child td { border-bottom: none; }
+.compare-table tr:hover td { background: rgba(255,255,255,0.02); }
+.dalics-col { color: var(--gold) !important; font-weight: 600; }
+.check-yes { color: var(--green); font-size: 18px; }
+.check-no { color: var(--text3); font-size: 18px; }
+</style>
+</head>
+<body>
+
+<nav>
+  <a href="index.html" class="nav-logo">Dalics<span>.</span></a>
+  <ul class="nav-links">
+    <li><a href="index.html">Home</a></li>
+    <li><a href="features.html" class="active">Features</a></li>
+    <li><a href="pricing.html">Pricing</a></li>
+    <li><a href="about.html">About</a></li>
+    <li><a href="contact.html">Contact</a></li>
+    <li><a href="admin.html" class="nav-cta">Admin Portal</a></li>
+  </ul>
+</nav>
+
+<div class="page-hero">
+  <div style="max-width:1200px;margin:0 auto">
+    <span class="section-tag">Platform Features</span>
+    <h1 class="section-title">Built for the realities<br>of <em>running a business</em></h1>
+    <p class="section-sub">Every feature in Dalics exists because a real founder needed it at 2am when the numbers weren't adding up.</p>
+  </div>
+</div>
+
+<!-- INTERACTIVE FEATURES -->
+<section class="section">
+  <div style="max-width:1200px;margin:0 auto">
+    <div class="feature-hero-grid">
+      <div class="feature-main-list">
+        <div class="feature-big active" onclick="selectFeature(this, 0)">
+          <div class="fb-head">
+            <div class="fb-icon">📊</div>
+            <div class="fb-name">Live Financial Dashboard</div>
+          </div>
+          <div class="fb-desc">Real-time revenue, expense, and margin tracking updated every 60 seconds from your connected accounts.</div>
+        </div>
+        <div class="feature-big" onclick="selectFeature(this, 1)">
+          <div class="fb-head">
+            <div class="fb-icon">⚡</div>
+            <div class="fb-name">Survival Score Engine</div>
+          </div>
+          <div class="fb-desc">Proprietary 0–100 score based on 14 financial health signals, updated continuously.</div>
+        </div>
+        <div class="feature-big" onclick="selectFeature(this, 2)">
+          <div class="fb-head">
+            <div class="fb-icon">🎯</div>
+            <div class="fb-name">Client Risk Intelligence</div>
+          </div>
+          <div class="fb-desc">ML-powered churn prediction with engagement scoring and early warning alerts per client.</div>
+        </div>
+        <div class="feature-big" onclick="selectFeature(this, 3)">
+          <div class="fb-head">
+            <div class="fb-icon">🔔</div>
+            <div class="fb-name">Smart Alert System</div>
+          </div>
+          <div class="fb-desc">Three-tier alerts: Critical, Warning, and Informational — with email, SMS, and in-app delivery.</div>
+        </div>
+        <div class="feature-big" onclick="selectFeature(this, 4)">
+          <div class="fb-head">
+            <div class="fb-icon">📈</div>
+            <div class="fb-name">Goal & Forecast Engine</div>
+          </div>
+          <div class="fb-desc">Set targets and watch Dalics forecast whether you'll hit them based on current trajectory.</div>
+        </div>
+      </div>
+
+      <div class="feature-detail" id="featureDetail">
+        <div class="fd-tag"><span class="badge badge-gold">CORE FEATURE</span></div>
+        <h3 class="fd-title" id="fdTitle">Live Financial Dashboard</h3>
+        <p class="fd-body" id="fdBody">Your complete financial picture, live. Dalics connects to your bank accounts, payment processors, and accounting software to give you a unified view of every dollar flowing in and out of your business — updated every 60 seconds without manual entry.</p>
+        <ul class="fd-checklist" id="fdList">
+          <li>Real-time revenue and expense tracking</li>
+          <li>Profit & loss updated continuously</li>
+          <li>Multi-currency support</li>
+          <li>Historical trend analysis (up to 5 years)</li>
+          <li>Export to CSV, PDF, or Google Sheets</li>
+          <li>Accountant access sharing</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- INTEGRATIONS -->
+<section class="section" style="background:var(--navy2);border-top:1px solid var(--border);border-bottom:1px solid var(--border)">
+  <div style="max-width:1200px;margin:0 auto">
+    <span class="section-tag">Integrations</span>
+    <h2 class="section-title">Works with your <em>existing stack</em></h2>
+    <div class="integrations-grid">
+      <div class="integration-tile"><div class="int-icon">🟩</div><div class="int-name">QuickBooks</div></div>
+      <div class="integration-tile"><div class="int-icon">🔵</div><div class="int-name">Xero</div></div>
+      <div class="integration-tile"><div class="int-icon">🟣</div><div class="int-name">Stripe</div></div>
+      <div class="integration-tile"><div class="int-icon">🏦</div><div class="int-name">Plaid</div></div>
+      <div class="integration-tile"><div class="int-icon">📊</div><div class="int-name">Google Sheets</div></div>
+      <div class="integration-tile"><div class="int-icon">💼</div><div class="int-name">Salesforce</div></div>
+      <div class="integration-tile"><div class="int-icon">🔧</div><div class="int-name">HubSpot</div></div>
+      <div class="integration-tile"><div class="int-icon">💬</div><div class="int-name">Slack</div></div>
+      <div class="integration-tile"><div class="int-icon">📧</div><div class="int-name">Mailchimp</div></div>
+      <div class="integration-tile"><div class="int-icon">🛒</div><div class="int-name">Shopify</div></div>
+      <div class="integration-tile"><div class="int-icon">🔗</div><div class="int-name">Zapier</div></div>
+      <div class="integration-tile"><div class="int-icon">⚡</div><div class="int-name">REST API</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- COMPARISON TABLE -->
+<section class="section">
+  <div style="max-width:1200px;margin:0 auto">
+    <span class="section-tag">Comparison</span>
+    <h2 class="section-title">Why founders choose <em>Dalics</em></h2>
+    <div style="overflow-x:auto">
+      <table class="compare-table">
+        <thead>
+          <tr>
+            <th>Feature</th>
+            <th class="dalics-col">Dalics</th>
+            <th>Spreadsheets</th>
+            <th>Generic BI Tools</th>
+            <th>Accounting Software</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Real-time updates</td>
+            <td class="dalics-col"><span class="check-yes">✓</span></td>
+            <td><span class="check-no">✗</span></td>
+            <td><span class="check-yes">✓</span></td>
+            <td><span class="check-no">✗</span></td>
+          </tr>
+          <tr>
+            <td>Survival Score Engine</td>
+            <td class="dalics-col"><span class="check-yes">✓</span></td>
+            <td><span class="check-no">✗</span></td>
+            <td><span class="check-no">✗</span></td>
+            <td><span class="check-no">✗</span></td>
+          </tr>
+          <tr>
+            <td>Client Churn Prediction</td>
+            <td class="dalics-col"><span class="check-yes">✓</span></td>
+            <td><span class="check-no">✗</span></td>
+            <td>Partial</td>
+            <td><span class="check-no">✗</span></td>
+          </tr>
+          <tr>
+            <td>Zero setup required</td>
+            <td class="dalics-col"><span class="check-yes">✓</span></td>
+            <td><span class="check-no">✗</span></td>
+            <td><span class="check-no">✗</span></td>
+            <td>Partial</td>
+          </tr>
+          <tr>
+            <td>SMB-focused design</td>
+            <td class="dalics-col"><span class="check-yes">✓</span></td>
+            <td><span class="check-no">✗</span></td>
+            <td><span class="check-no">✗</span></td>
+            <td>Partial</td>
+          </tr>
+          <tr>
+            <td>Runway forecasting</td>
+            <td class="dalics-col"><span class="check-yes">✓</span></td>
+            <td>Manual</td>
+            <td>Partial</td>
+            <td><span class="check-no">✗</span></td>
+          </tr>
+          <tr>
+            <td>Smart alerts</td>
+            <td class="dalics-col"><span class="check-yes">✓</span></td>
+            <td><span class="check-no">✗</span></td>
+            <td>Partial</td>
+            <td>Basic</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div style="max-width:1200px;margin:0 auto">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <div class="logo">Dalics.</div>
+        <p>The survival dashboard built for small businesses who want to stay ahead of their numbers — not behind them.</p>
+      </div>
+      <div class="footer-col"><h4>Platform</h4><a href="features.html">Features</a><a href="pricing.html">Pricing</a><a href="admin.html">Dashboard</a><a href="#">Integrations</a></div>
+      <div class="footer-col"><h4>Company</h4><a href="about.html">About</a><a href="contact.html">Contact</a><a href="#">Blog</a><a href="#">Careers</a></div>
+      <div class="footer-col"><h4>Legal</h4><a href="#">Privacy Policy</a><a href="#">Terms of Service</a><a href="#">Security</a><a href="#">SOC 2</a></div>
+    </div>
+    <div class="footer-bottom">
+      <p>© 2025 Dalics Technologies Inc. All rights reserved.</p>
+      <p>Built for the builders who don't quit.</p>
+    </div>
+  </div>
+</footer>
+
+<script>
+const features = [
+  {
+    title: 'Live Financial Dashboard',
+    body: 'Your complete financial picture, live. Dalics connects to your bank accounts, payment processors, and accounting software to give you a unified view of every dollar flowing in and out of your business — updated every 60 seconds without manual entry.',
+    list: ['Real-time revenue and expense tracking','Profit & loss updated continuously','Multi-currency support','Historical trend analysis (up to 5 years)','Export to CSV, PDF, or Google Sheets','Accountant access sharing']
+  },
+  {
+    title: 'Survival Score Engine',
+    body: 'Our proprietary Survival Score weighs 14 financial signals — including burn rate, receivables aging, client concentration, and runway — to generate a single 0–100 number that tells you exactly how healthy your business is right now.',
+    list: ['0–100 real-time health score','14 weighted financial signals','Trend tracking over time','Actionable improvement suggestions','Benchmark against industry peers','Score history and audit trail']
+  },
+  {
+    title: 'Client Risk Intelligence',
+    body: 'Most businesses lose clients they could have saved. Dalics tracks engagement signals, payment patterns, and communication frequency to predict which clients are at risk of churning — weeks before it happens.',
+    list: ['ML-powered churn probability score','Payment latency tracking','Engagement signal monitoring','Automated at-risk client alerts','Revenue concentration analysis','Recommended re-engagement actions']
+  },
+  {
+    title: 'Smart Alert System',
+    body: 'Three tiers of business alerts — Critical, Warning, and Informational — delivered to you the moment your business crosses a threshold you care about. Never be blindsided again.',
+    list: ['Critical: invoice overdue 30+ days','Warning: burn rate increasing','Informational: new client onboarded','Email, SMS, Slack, and in-app delivery','Custom threshold configuration','Alert history and resolution tracking']
+  },
+  {
+    title: 'Goal & Forecast Engine',
+    body: 'Set your revenue targets, client goals, expense caps, and margins. Dalics forecasts whether you\'ll hit them based on current trajectory, giving you weeks to course-correct instead of days.',
+    list: ['Monthly and quarterly goal setting','Trajectory-based forecasting','Variance analysis and explanations','What-if scenario modeling','Progress notifications','Team goal sharing']
+  }
+];
+
+function selectFeature(el, idx) {
+  document.querySelectorAll('.feature-big').forEach(e => e.classList.remove('active'));
+  el.classList.add('active');
+  document.getElementById('fdTitle').textContent = features[idx].title;
+  document.getElementById('fdBody').textContent = features[idx].body;
+  const list = document.getElementById('fdList');
+  list.innerHTML = features[idx].list.map(i => `<li>${i}</li>`).join('');
+}
+</script>
+</body>
+</html>

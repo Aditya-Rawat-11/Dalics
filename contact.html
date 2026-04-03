@@ -1,0 +1,334 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Contact — Dalics</title>
+<link rel="stylesheet" href="shared.css">
+<style>
+.contact-grid {
+  display: grid;
+  grid-template-columns: 1fr 1.4fr;
+  gap: 64px;
+  align-items: start;
+  max-width: 1100px;
+  margin: 60px auto 0;
+}
+
+.contact-info { }
+
+.contact-info h3 {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 36px;
+  font-weight: 300;
+  color: var(--white);
+  margin-bottom: 16px;
+}
+.contact-info h3 em { color: var(--gold); font-style: italic; }
+
+.contact-info p {
+  color: var(--text2);
+  line-height: 1.85;
+  margin-bottom: 40px;
+  font-size: 15px;
+}
+
+.contact-methods { display: flex; flex-direction: column; gap: 16px; margin-bottom: 40px; }
+
+.contact-method {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 18px 20px;
+  background: var(--navy2);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  transition: border-color 0.2s;
+  text-decoration: none;
+}
+.contact-method:hover { border-color: rgba(201,169,110,0.3); }
+
+.cm-icon {
+  width: 40px; height: 40px;
+  border-radius: 10px;
+  background: var(--gold-dim);
+  border: 1px solid rgba(201,169,110,0.2);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 18px;
+  flex-shrink: 0;
+}
+
+.cm-label {
+  font-size: 10px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: var(--text3);
+  font-family: 'JetBrains Mono', monospace;
+  margin-bottom: 3px;
+}
+
+.cm-value { font-size: 14px; font-weight: 600; color: var(--white); }
+
+/* FORM CARD */
+.contact-form-card {
+  background: var(--navy2);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  padding: 40px;
+}
+
+.contact-form-card h3 {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 26px;
+  font-weight: 600;
+  color: var(--white);
+  margin-bottom: 6px;
+}
+.contact-form-card .sub {
+  font-size: 13px;
+  color: var(--text3);
+  font-family: 'JetBrains Mono', monospace;
+  letter-spacing: 1px;
+  margin-bottom: 28px;
+}
+
+.form-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+}
+
+.submit-btn {
+  width: 100%;
+  justify-content: center;
+  margin-top: 8px;
+}
+
+.success-msg {
+  display: none;
+  text-align: center;
+  padding: 40px;
+}
+.success-icon { font-size: 48px; margin-bottom: 16px; }
+.success-msg h4 {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 28px;
+  color: var(--white);
+  margin-bottom: 10px;
+}
+.success-msg p { color: var(--text2); }
+
+/* OFFICES */
+.offices-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 24px;
+  margin-top: 56px;
+}
+
+.office-card {
+  background: var(--navy2);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 28px;
+}
+
+.office-flag { font-size: 32px; margin-bottom: 14px; }
+.office-city { font-size: 18px; font-weight: 600; color: var(--white); margin-bottom: 4px; }
+.office-country {
+  font-size: 10px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: var(--gold);
+  font-family: 'JetBrains Mono', monospace;
+  margin-bottom: 14px;
+}
+.office-address { font-size: 13px; color: var(--text3); line-height: 1.7; }
+</style>
+</head>
+<body>
+
+<nav>
+  <a href="index.html" class="nav-logo">Dalics<span>.</span></a>
+  <ul class="nav-links">
+    <li><a href="index.html">Home</a></li>
+    <li><a href="features.html">Features</a></li>
+    <li><a href="pricing.html">Pricing</a></li>
+    <li><a href="about.html">About</a></li>
+    <li><a href="contact.html" class="active">Contact</a></li>
+    <li><a href="admin.html" class="nav-cta">Admin Portal</a></li>
+  </ul>
+</nav>
+
+<div class="page-hero">
+  <div style="max-width:1200px;margin:0 auto">
+    <span class="section-tag">Get In Touch</span>
+    <h1 class="section-title">We'd love to<br><em>hear from you</em></h1>
+    <p class="section-sub">Questions, demo requests, enterprise inquiries, or just want to say hello — our team typically responds within 4 business hours.</p>
+  </div>
+</div>
+
+<section class="section" style="padding-top:40px">
+  <div style="max-width:1200px;margin:0 auto">
+    <div class="contact-grid">
+
+      <!-- LEFT: INFO -->
+      <div class="contact-info">
+        <h3>Let's talk <em>business</em></h3>
+        <p>Whether you're evaluating Dalics for your company, need help with an existing account, or want to explore an enterprise partnership — the right person is ready to help.</p>
+
+        <div class="contact-methods">
+          <a href="mailto:hello@dalics.com" class="contact-method">
+            <div class="cm-icon">✉️</div>
+            <div>
+              <div class="cm-label">Email</div>
+              <div class="cm-value">hello@dalics.com</div>
+            </div>
+          </a>
+          <a href="#" class="contact-method">
+            <div class="cm-icon">💬</div>
+            <div>
+              <div class="cm-label">Live Chat</div>
+              <div class="cm-value">Available 9am–6pm PST</div>
+            </div>
+          </a>
+          <a href="#" class="contact-method">
+            <div class="cm-icon">📞</div>
+            <div>
+              <div class="cm-label">Sales Hotline</div>
+              <div class="cm-value">+1 (415) 823-4900</div>
+            </div>
+          </a>
+          <a href="#" class="contact-method">
+            <div class="cm-icon">🗓️</div>
+            <div>
+              <div class="cm-label">Book a Demo</div>
+              <div class="cm-value">Schedule a 30-min call</div>
+            </div>
+          </a>
+        </div>
+
+        <div style="background:var(--navy2);border:1px solid var(--border);border-radius:12px;padding:22px">
+          <div style="font-size:12px;letter-spacing:2px;color:var(--text3);font-family:'JetBrains Mono',monospace;margin-bottom:12px;text-transform:uppercase">Average Response Time</div>
+          <div style="font-family:'Cormorant Garamond',serif;font-size:40px;font-weight:600;color:var(--gold);line-height:1">&lt; 4hrs</div>
+          <div style="font-size:13px;color:var(--text3);margin-top:6px">During business hours</div>
+        </div>
+      </div>
+
+      <!-- RIGHT: FORM -->
+      <div class="contact-form-card">
+        <div id="formArea">
+          <h3>Send a Message</h3>
+          <div class="sub">// We read every inquiry personally</div>
+          <div class="form-row">
+            <div class="form-group">
+              <label class="form-label">First Name</label>
+              <input type="text" class="form-input" placeholder="James">
+            </div>
+            <div class="form-group">
+              <label class="form-label">Last Name</label>
+              <input type="text" class="form-input" placeholder="Harlow">
+            </div>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Business Email</label>
+            <input type="email" class="form-input" placeholder="james@company.com">
+          </div>
+          <div class="form-row">
+            <div class="form-group">
+              <label class="form-label">Company</label>
+              <input type="text" class="form-input" placeholder="Acme Corp">
+            </div>
+            <div class="form-group">
+              <label class="form-label">Team Size</label>
+              <select class="form-select">
+                <option>1–5</option>
+                <option>6–25</option>
+                <option>26–100</option>
+                <option>100+</option>
+              </select>
+            </div>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Inquiry Type</label>
+            <select class="form-select">
+              <option>General Question</option>
+              <option>Request a Demo</option>
+              <option>Enterprise Sales</option>
+              <option>Technical Support</option>
+              <option>Partnership</option>
+              <option>Press / Media</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Message</label>
+            <textarea class="form-textarea" placeholder="Tell us what you're working on and how we can help..."></textarea>
+          </div>
+          <button class="btn btn-primary submit-btn" onclick="submitForm()">Send Message →</button>
+        </div>
+        <div class="success-msg" id="successMsg">
+          <div class="success-icon">✅</div>
+          <h4>Message received</h4>
+          <p>Thank you for reaching out. A member of our team will reply to your message within 4 business hours.</p>
+          <div style="margin-top:24px">
+            <a href="index.html" class="btn btn-outline">Back to Home</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- OFFICES -->
+<section class="section" style="background:var(--navy2);border-top:1px solid var(--border)">
+  <div style="max-width:1200px;margin:0 auto">
+    <span class="section-tag">Our Offices</span>
+    <h2 class="section-title">Where to <em>find us</em></h2>
+    <div class="offices-grid">
+      <div class="office-card">
+        <div class="office-flag">🇺🇸</div>
+        <div class="office-city">San Francisco</div>
+        <div class="office-country">USA — Headquarters</div>
+        <div class="office-address">340 Pine Street, Suite 800<br>San Francisco, CA 94104<br>+1 (415) 823-4900</div>
+      </div>
+      <div class="office-card">
+        <div class="office-flag">🇬🇧</div>
+        <div class="office-city">London</div>
+        <div class="office-country">United Kingdom</div>
+        <div class="office-address">12 Finsbury Square<br>London, EC2A 1AR<br>+44 20 7946 0800</div>
+      </div>
+      <div class="office-card">
+        <div class="office-flag">🇳🇬</div>
+        <div class="office-city">Lagos</div>
+        <div class="office-country">Nigeria</div>
+        <div class="office-address">Plot 1, Ozumba Mbadiwe Ave<br>Victoria Island, Lagos<br>+234 1 280 5000</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div style="max-width:1200px;margin:0 auto">
+    <div class="footer-grid">
+      <div class="footer-brand"><div class="logo">Dalics.</div><p>The survival dashboard built for small businesses who want to stay ahead of their numbers — not behind them.</p></div>
+      <div class="footer-col"><h4>Platform</h4><a href="features.html">Features</a><a href="pricing.html">Pricing</a><a href="admin.html">Dashboard</a><a href="#">Integrations</a></div>
+      <div class="footer-col"><h4>Company</h4><a href="about.html">About</a><a href="contact.html">Contact</a><a href="#">Blog</a><a href="#">Careers</a></div>
+      <div class="footer-col"><h4>Legal</h4><a href="#">Privacy Policy</a><a href="#">Terms of Service</a><a href="#">Security</a><a href="#">SOC 2</a></div>
+    </div>
+    <div class="footer-bottom">
+      <p>© 2025 Dalics Technologies Inc. All rights reserved.</p>
+      <p>Built for the builders who don't quit.</p>
+    </div>
+  </div>
+</footer>
+
+<script>
+function submitForm() {
+  document.getElementById('formArea').style.display = 'none';
+  document.getElementById('successMsg').style.display = 'block';
+}
+</script>
+</body>
+</html>

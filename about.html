@@ -1,0 +1,354 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>About — Dalics</title>
+<link rel="stylesheet" href="shared.css">
+<style>
+.mission-block {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 80px;
+  align-items: center;
+  margin-top: 60px;
+}
+.mission-quote {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: clamp(28px, 4vw, 44px);
+  font-weight: 300;
+  line-height: 1.3;
+  color: var(--white);
+  border-left: 3px solid var(--gold);
+  padding-left: 32px;
+}
+.mission-quote em { color: var(--gold); font-style: italic; }
+
+.mission-right p {
+  color: var(--text2);
+  line-height: 1.9;
+  margin-bottom: 18px;
+}
+
+/* STATS STRIP */
+.stats-strip {
+  background: var(--navy2);
+  border-top: 1px solid var(--border);
+  border-bottom: 1px solid var(--border);
+  padding: 60px 80px;
+}
+.stats-row {
+  max-width: 1100px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 0;
+  text-align: center;
+}
+.stats-row .stat-item { border-right: 1px solid var(--border); padding: 0 24px; }
+.stats-row .stat-item:last-child { border-right: none; }
+
+/* TEAM */
+.team-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 24px;
+  margin-top: 56px;
+}
+.team-card {
+  background: var(--navy2);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 28px;
+  text-align: center;
+  transition: border-color 0.25s;
+}
+.team-card:hover { border-color: rgba(201,169,110,0.3); }
+.team-avatar {
+  width: 72px; height: 72px;
+  border-radius: 50%;
+  background: var(--slate);
+  border: 2px solid var(--border2);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 30px;
+  margin: 0 auto 16px;
+}
+.team-name {
+  font-size: 16px;
+  font-weight: 600;
+  color: var(--white);
+  margin-bottom: 4px;
+}
+.team-role {
+  font-size: 11px;
+  color: var(--gold);
+  letter-spacing: 2px;
+  font-family: 'JetBrains Mono', monospace;
+  text-transform: uppercase;
+  margin-bottom: 12px;
+}
+.team-bio { font-size: 13px; color: var(--text3); line-height: 1.7; }
+
+/* VALUES */
+.values-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 24px;
+  margin-top: 56px;
+}
+.value-item {
+  background: var(--navy2);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 32px;
+  display: flex;
+  gap: 20px;
+  align-items: flex-start;
+}
+.value-num {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 48px;
+  font-weight: 600;
+  color: var(--gold);
+  opacity: 0.3;
+  line-height: 1;
+  flex-shrink: 0;
+}
+.value-content h4 {
+  font-size: 17px;
+  font-weight: 600;
+  color: var(--white);
+  margin-bottom: 8px;
+}
+.value-content p { font-size: 14px; color: var(--text2); line-height: 1.75; }
+
+/* TIMELINE */
+.timeline { margin-top: 56px; position: relative; padding-left: 40px; }
+.timeline::before {
+  content: '';
+  position: absolute;
+  left: 0; top: 6px; bottom: 6px;
+  width: 1px;
+  background: linear-gradient(to bottom, var(--gold), transparent);
+}
+.timeline-item { margin-bottom: 40px; position: relative; }
+.timeline-item::before {
+  content: '';
+  width: 10px; height: 10px;
+  border-radius: 50%;
+  background: var(--gold);
+  position: absolute;
+  left: -45px;
+  top: 6px;
+}
+.tl-year {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 12px;
+  color: var(--gold);
+  letter-spacing: 2px;
+  margin-bottom: 6px;
+}
+.tl-title {
+  font-size: 16px;
+  font-weight: 600;
+  color: var(--white);
+  margin-bottom: 6px;
+}
+.tl-desc { font-size: 14px; color: var(--text2); line-height: 1.7; }
+</style>
+</head>
+<body>
+
+<nav>
+  <a href="index.html" class="nav-logo">Dalics<span>.</span></a>
+  <ul class="nav-links">
+    <li><a href="index.html">Home</a></li>
+    <li><a href="features.html">Features</a></li>
+    <li><a href="pricing.html">Pricing</a></li>
+    <li><a href="about.html" class="active">About</a></li>
+    <li><a href="contact.html">Contact</a></li>
+    <li><a href="admin.html" class="nav-cta">Admin Portal</a></li>
+  </ul>
+</nav>
+
+<div class="page-hero">
+  <div style="max-width:1200px;margin:0 auto">
+    <span class="section-tag">Our Story</span>
+    <h1 class="section-title">We built Dalics because<br>we <em>needed</em> it</h1>
+    <p class="section-sub">Three founders. One failed startup. A hard lesson about cash flow. And a conviction that small businesses deserve the same clarity that enterprise CFOs get.</p>
+  </div>
+</div>
+
+<!-- MISSION -->
+<section class="section">
+  <div style="max-width:1200px;margin:0 auto">
+    <div class="mission-block">
+      <div>
+        <blockquote class="mission-quote">"Every business that fails could have been <em>saved</em> if its founder knew what was coming three months sooner."</blockquote>
+        <div style="margin-top:24px;display:flex;align-items:center;gap:12px">
+          <div style="width:36px;height:36px;border-radius:50%;background:var(--slate);border:1px solid var(--border2);display:flex;align-items:center;justify-content:center;font-size:16px">👨</div>
+          <div>
+            <div style="font-size:14px;font-weight:600;color:var(--white)">James Harlow</div>
+            <div style="font-size:11px;color:var(--text3);font-family:'JetBrains Mono',monospace">CEO & Co-Founder</div>
+          </div>
+        </div>
+      </div>
+      <div class="mission-right">
+        <p>In 2021, we ran a SaaS company that went under — not because our product was bad, but because we couldn't see our financials clearly. We were using spreadsheets, three separate tools, and gut feel. By the time we understood we had 8 weeks of runway, it was too late.</p>
+        <p>We started building Dalics the week after we wound down. Not to avenge our failure, but because we knew thousands of other founders were sitting in the exact same position — one bad month away from a crisis they couldn't see coming.</p>
+        <p>Dalics is the tool we wish we'd had. A single, honest, real-time view of your business's financial health — designed not for accountants, but for the founders making decisions under pressure every day.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- STATS STRIP -->
+<div class="stats-strip">
+  <div class="stats-row">
+    <div class="stat-item">
+      <div class="stat-number">2021</div>
+      <div class="stat-label">Founded</div>
+    </div>
+    <div class="stat-item">
+      <div class="stat-number">4,200+</div>
+      <div class="stat-label">Businesses Served</div>
+    </div>
+    <div class="stat-item">
+      <div class="stat-number">$2.1B</div>
+      <div class="stat-label">Revenue Tracked</div>
+    </div>
+    <div class="stat-item">
+      <div class="stat-number">38</div>
+      <div class="stat-label">Team Members</div>
+    </div>
+  </div>
+</div>
+
+<!-- VALUES -->
+<section class="section">
+  <div style="max-width:1200px;margin:0 auto">
+    <span class="section-tag">Our Values</span>
+    <h2 class="section-title">What we <em>believe</em></h2>
+    <div class="values-grid">
+      <div class="value-item">
+        <div class="value-num">01</div>
+        <div class="value-content">
+          <h4>Radical Transparency</h4>
+          <p>We build tools that show the truth, even when it's uncomfortable. Your survival depends on honest numbers — not vanity metrics designed to make you feel good.</p>
+        </div>
+      </div>
+      <div class="value-item">
+        <div class="value-num">02</div>
+        <div class="value-content">
+          <h4>Founder Empathy</h4>
+          <p>Every feature we build comes from a real founder pain point. We don't design for enterprise procurement committees — we design for the person staring at their bank account at midnight.</p>
+        </div>
+      </div>
+      <div class="value-item">
+        <div class="value-num">03</div>
+        <div class="value-content">
+          <h4>Simplicity Over Complexity</h4>
+          <p>The best dashboard is the one you actually use. We ruthlessly cut complexity and default to clarity — because a tool you don't understand can't save your business.</p>
+        </div>
+      </div>
+      <div class="value-item">
+        <div class="value-num">04</div>
+        <div class="value-content">
+          <h4>Customer Success First</h4>
+          <p>We win when your business wins. Our success metrics aren't NPS or ARR — they're the number of businesses that avoided a cash crisis using Dalics data.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TEAM -->
+<section class="section" style="background:var(--navy2);border-top:1px solid var(--border);border-bottom:1px solid var(--border)">
+  <div style="max-width:1200px;margin:0 auto">
+    <span class="section-tag">The Team</span>
+    <h2 class="section-title">Built by people who've<br><em>been there</em></h2>
+    <div class="team-grid">
+      <div class="team-card">
+        <div class="team-avatar">👨</div>
+        <div class="team-name">James Harlow</div>
+        <div class="team-role">CEO & Co-Founder</div>
+        <div class="team-bio">Former SaaS founder. Built and sold two companies before Dalics. Obsessed with financial clarity for operators.</div>
+      </div>
+      <div class="team-card">
+        <div class="team-avatar">👩</div>
+        <div class="team-name">Aisha Mensah</div>
+        <div class="team-role">CTO & Co-Founder</div>
+        <div class="team-bio">Ex-Stripe engineering lead. 12 years in fintech infrastructure. Architect of the Dalics real-time data engine.</div>
+      </div>
+      <div class="team-card">
+        <div class="team-avatar">👨</div>
+        <div class="team-name">Leo Vasquez</div>
+        <div class="team-role">CPO & Co-Founder</div>
+        <div class="team-bio">Product designer turned operator. Led product at two Series B startups. Champions radical simplicity in every design decision.</div>
+      </div>
+      <div class="team-card">
+        <div class="team-avatar">👩</div>
+        <div class="team-name">Rachel Obi</div>
+        <div class="team-role">Head of Customer Success</div>
+        <div class="team-bio">Ex-management consultant with 200+ SMB engagements. She wrote the Dalics onboarding playbook from scratch.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- HISTORY TIMELINE -->
+<section class="section">
+  <div style="max-width:1200px;margin:0 auto;display:grid;grid-template-columns:1fr 1fr;gap:80px;align-items:start">
+    <div>
+      <span class="section-tag">Our Journey</span>
+      <h2 class="section-title">From crisis to <em>company</em></h2>
+      <p class="section-sub">The origin story of Dalics is rooted in failure — and an unshakeable belief that better information changes outcomes.</p>
+    </div>
+    <div class="timeline">
+      <div class="timeline-item">
+        <div class="tl-year">Q4 2021</div>
+        <div class="tl-title">The Shutdown</div>
+        <div class="tl-desc">Our previous company closes. The post-mortem reveals our financials were 3 months ahead of where we thought. We decide to solve this problem for every founder.</div>
+      </div>
+      <div class="timeline-item">
+        <div class="tl-year">Q1 2022</div>
+        <div class="tl-title">First Version</div>
+        <div class="tl-desc">Dalics v0.1 launches as a private beta. 50 founders join within 48 hours. Survival Score concept emerges from customer interviews.</div>
+      </div>
+      <div class="timeline-item">
+        <div class="tl-year">Q3 2022</div>
+        <div class="tl-title">Seed Funding</div>
+        <div class="tl-desc">$2.4M seed round from Precursor Ventures and a group of operator angels. Team grows to 12. Real-time data pipeline rebuilt from scratch.</div>
+      </div>
+      <div class="timeline-item">
+        <div class="tl-year">2023</div>
+        <div class="tl-title">1,000 Businesses</div>
+        <div class="tl-desc">Dalics hits 1,000 active businesses. Client Risk Intelligence module ships. First enterprise customer signs a $180K contract.</div>
+      </div>
+      <div class="timeline-item">
+        <div class="tl-year">2024</div>
+        <div class="tl-title">Series A & Scale</div>
+        <div class="tl-desc">$14M Series A. 4,200+ businesses. $2.1B in tracked revenue. SOC 2 Type II certification. Team of 38 across San Francisco, London, and Lagos.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div style="max-width:1200px;margin:0 auto">
+    <div class="footer-grid">
+      <div class="footer-brand"><div class="logo">Dalics.</div><p>The survival dashboard built for small businesses who want to stay ahead of their numbers — not behind them.</p></div>
+      <div class="footer-col"><h4>Platform</h4><a href="features.html">Features</a><a href="pricing.html">Pricing</a><a href="admin.html">Dashboard</a><a href="#">Integrations</a></div>
+      <div class="footer-col"><h4>Company</h4><a href="about.html">About</a><a href="contact.html">Contact</a><a href="#">Blog</a><a href="#">Careers</a></div>
+      <div class="footer-col"><h4>Legal</h4><a href="#">Privacy Policy</a><a href="#">Terms of Service</a><a href="#">Security</a><a href="#">SOC 2</a></div>
+    </div>
+    <div class="footer-bottom">
+      <p>© 2025 Dalics Technologies Inc. All rights reserved.</p>
+      <p>Built for the builders who don't quit.</p>
+    </div>
+  </div>
+</footer>
+</body>
+</html>

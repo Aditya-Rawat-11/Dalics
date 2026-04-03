@@ -1,0 +1,418 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Pricing — Dalics</title>
+<link rel="stylesheet" href="shared.css">
+<style>
+.billing-toggle {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin: 32px auto 0;
+  justify-content: center;
+}
+.toggle-label {
+  font-size: 14px;
+  color: var(--text2);
+  font-weight: 500;
+}
+.toggle-switch {
+  position: relative;
+  width: 52px; height: 28px;
+  background: var(--slate);
+  border-radius: 100px;
+  border: 1px solid var(--border2);
+  cursor: pointer;
+  transition: background 0.2s;
+}
+.toggle-switch.active { background: var(--gold); }
+.toggle-knob {
+  position: absolute;
+  width: 20px; height: 20px;
+  background: var(--white);
+  border-radius: 50%;
+  top: 3px; left: 4px;
+  transition: transform 0.2s;
+}
+.toggle-switch.active .toggle-knob { transform: translateX(24px); }
+.save-badge {
+  background: rgba(45,212,160,0.12);
+  color: var(--green);
+  border: 1px solid rgba(45,212,160,0.2);
+  padding: 2px 10px;
+  border-radius: 100px;
+  font-size: 11px;
+  font-family: 'JetBrains Mono', monospace;
+}
+
+.pricing-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 24px;
+  margin-top: 56px;
+  max-width: 1100px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.pricing-card {
+  background: var(--navy2);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  padding: 36px;
+  position: relative;
+  transition: border-color 0.25s, transform 0.25s;
+}
+
+.pricing-card:hover { transform: translateY(-4px); border-color: var(--border2); }
+
+.pricing-card.featured {
+  border-color: rgba(201,169,110,0.4);
+  background: linear-gradient(160deg, var(--navy3), var(--navy2));
+}
+
+.featured-ribbon {
+  position: absolute;
+  top: -1px; right: 24px;
+  background: var(--gold);
+  color: var(--navy);
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  padding: 4px 14px;
+  border-radius: 0 0 8px 8px;
+  font-family: 'JetBrains Mono', monospace;
+}
+
+.plan-name {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 28px;
+  font-weight: 600;
+  color: var(--white);
+  margin-bottom: 4px;
+}
+
+.plan-tagline {
+  font-size: 13px;
+  color: var(--text3);
+  margin-bottom: 28px;
+  font-family: 'JetBrains Mono', monospace;
+  letter-spacing: 1px;
+}
+
+.plan-price {
+  display: flex;
+  align-items: baseline;
+  gap: 4px;
+  margin-bottom: 6px;
+}
+
+.price-currency { font-size: 20px; color: var(--gold); font-weight: 600; }
+.price-amount {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 56px;
+  font-weight: 600;
+  color: var(--white);
+  line-height: 1;
+}
+.price-period { font-size: 14px; color: var(--text3); font-family: 'JetBrains Mono', monospace; }
+
+.plan-billing { font-size: 12px; color: var(--text3); margin-bottom: 28px; font-family: 'JetBrains Mono', monospace; }
+
+.plan-divider { height: 1px; background: var(--border); margin: 24px 0; }
+
+.plan-features { list-style: none; display: flex; flex-direction: column; gap: 12px; margin-bottom: 32px; }
+.plan-features li {
+  display: flex; align-items: flex-start; gap: 12px;
+  font-size: 14px; color: var(--text2); line-height: 1.5;
+}
+.plan-features li .fi { flex-shrink: 0; margin-top: 1px; }
+.fi-yes { color: var(--green); }
+.fi-no { color: var(--text3); }
+
+.plan-btn { width: 100%; text-align: center; justify-content: center; }
+
+/* ENTERPRISE */
+.enterprise-block {
+  max-width: 1100px;
+  margin: 40px auto 0;
+  background: var(--navy2);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  padding: 48px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 40px;
+}
+
+.ent-left h3 {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 36px;
+  font-weight: 300;
+  color: var(--white);
+  margin-bottom: 12px;
+}
+.ent-left h3 em { color: var(--gold); font-style: italic; }
+.ent-left p { color: var(--text2); max-width: 500px; line-height: 1.8; }
+
+.ent-features {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px 24px;
+  margin-top: 20px;
+}
+.ent-feat { font-size: 13px; color: var(--text2); display: flex; align-items: center; gap: 8px; }
+.ent-feat::before { content:'✓'; color: var(--gold); font-weight: 700; }
+
+/* FAQ */
+.faq-list { max-width: 760px; margin: 48px auto 0; display: flex; flex-direction: column; gap: 0; }
+.faq-item {
+  border-bottom: 1px solid var(--border);
+  overflow: hidden;
+}
+.faq-q {
+  width: 100%;
+  background: none;
+  border: none;
+  color: var(--text);
+  font-family: 'Outfit', sans-serif;
+  font-size: 15px;
+  font-weight: 500;
+  text-align: left;
+  padding: 22px 0;
+  cursor: pointer;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 20px;
+}
+.faq-q:hover { color: var(--gold); }
+.faq-arrow { color: var(--gold); font-size: 18px; transition: transform 0.2s; flex-shrink: 0; }
+.faq-a {
+  font-size: 14px;
+  color: var(--text2);
+  line-height: 1.85;
+  max-height: 0;
+  overflow: hidden;
+  transition: max-height 0.35s ease, padding 0.2s;
+}
+.faq-a.open { max-height: 300px; padding-bottom: 20px; }
+.faq-arrow.open { transform: rotate(45deg); }
+</style>
+</head>
+<body>
+
+<nav>
+  <a href="index.html" class="nav-logo">Dalics<span>.</span></a>
+  <ul class="nav-links">
+    <li><a href="index.html">Home</a></li>
+    <li><a href="features.html">Features</a></li>
+    <li><a href="pricing.html" class="active">Pricing</a></li>
+    <li><a href="about.html">About</a></li>
+    <li><a href="contact.html">Contact</a></li>
+    <li><a href="admin.html" class="nav-cta">Admin Portal</a></li>
+  </ul>
+</nav>
+
+<div class="page-hero" style="text-align:center">
+  <div style="max-width:700px;margin:0 auto">
+    <span class="section-tag">Simple Pricing</span>
+    <h1 class="section-title">Transparent pricing.<br><em>No surprises.</em></h1>
+    <p class="section-sub" style="margin:0 auto">Start free, grow on your own terms. Every plan includes a 14-day free trial. No credit card required.</p>
+    <div class="billing-toggle" id="billingToggle">
+      <span class="toggle-label">Monthly</span>
+      <div class="toggle-switch" id="toggleSwitch" onclick="toggleBilling()">
+        <div class="toggle-knob"></div>
+      </div>
+      <span class="toggle-label">Annual <span class="save-badge">Save 25%</span></span>
+    </div>
+  </div>
+</div>
+
+<section class="section" style="padding-top:40px">
+  <div style="max-width:1200px;margin:0 auto">
+    <div class="pricing-grid">
+
+      <!-- STARTER -->
+      <div class="pricing-card">
+        <div class="plan-name">Starter</div>
+        <div class="plan-tagline">// For solo operators</div>
+        <div class="plan-price">
+          <span class="price-currency">₹</span>
+          <span class="price-amount" id="price-starter">5000</span>
+          <span class="price-period">/mo</span>
+        </div>
+        <div class="plan-billing" id="billing-starter">Billed monthly</div>
+        <ul class="plan-features">
+          <li><span class="fi fi-yes">✓</span> 1 business profile</li>
+          <li><span class="fi fi-yes">✓</span> Live financial dashboard</li>
+          <li><span class="fi fi-yes">✓</span> Survival score tracking</li>
+          <li><span class="fi fi-yes">✓</span> Up to 10 clients tracked</li>
+          <li><span class="fi fi-yes">✓</span> Basic alert system</li>
+          <li><span class="fi fi-yes">✓</span> 3 data integrations</li>
+          <li><span class="fi fi-no">–</span> Team member access</li>
+          <li><span class="fi fi-no">–</span> Goal & forecast engine</li>
+          <li><span class="fi fi-no">–</span> AI recommendations</li>
+        </ul>
+        <a href="contact.html" class="btn btn-ghost plan-btn">Start Free Trial</a>
+      </div>
+
+      <!-- GROWTH (FEATURED) -->
+      <div class="pricing-card featured">
+        <div class="featured-ribbon">Most Popular</div>
+        <div class="plan-name">Growth</div>
+        <div class="plan-tagline">// For growing teams</div>
+        <div class="plan-price">
+          <span class="price-currency" style="color:var(--gold)">₹</span>
+          <span class="price-amount" id="price-growth">10,000</span>
+          <span class="price-period">/mo</span>
+        </div>
+        <div class="plan-billing" id="billing-growth">Billed monthly</div>
+        <ul class="plan-features">
+          <li><span class="fi fi-yes">✓</span> 3 business profiles</li>
+          <li><span class="fi fi-yes">✓</span> Live financial dashboard</li>
+          <li><span class="fi fi-yes">✓</span> Survival score tracking</li>
+          <li><span class="fi fi-yes">✓</span> Unlimited clients</li>
+          <li><span class="fi fi-yes">✓</span> Full 3-tier alert system</li>
+          <li><span class="fi fi-yes">✓</span> All integrations</li>
+          <li><span class="fi fi-yes">✓</span> 5 team members</li>
+          <li><span class="fi fi-yes">✓</span> Goal & forecast engine</li>
+          <li><span class="fi fi-no">–</span> AI recommendations</li>
+        </ul>
+        <a href="contact.html" class="btn btn-primary plan-btn">Start Free Trial</a>
+      </div>
+
+      <!-- PRO -->
+      <div class="pricing-card">
+        <div class="plan-name">Pro</div>
+        <div class="plan-tagline">// For serious operators</div>
+        <div class="plan-price">
+          <span class="price-currency">₹</span>
+          <span class="price-amount" id="price-pro">15000</span>
+          <span class="price-period">/mo</span>
+        </div>
+        <div class="plan-billing" id="billing-pro">Billed monthly</div>
+        <ul class="plan-features">
+          <li><span class="fi fi-yes">✓</span> Unlimited business profiles</li>
+          <li><span class="fi fi-yes">✓</span> Live financial dashboard</li>
+          <li><span class="fi fi-yes">✓</span> Survival score tracking</li>
+          <li><span class="fi fi-yes">✓</span> Unlimited clients</li>
+          <li><span class="fi fi-yes">✓</span> Full 3-tier alert system</li>
+          <li><span class="fi fi-yes">✓</span> All integrations + API</li>
+          <li><span class="fi fi-yes">✓</span> Unlimited team members</li>
+          <li><span class="fi fi-yes">✓</span> Goal & forecast engine</li>
+          <li><span class="fi fi-yes">✓</span> AI recommendations</li>
+        </ul>
+        <a href="contact.html" class="btn btn-outline plan-btn">Start Free Trial</a>
+      </div>
+    </div>
+
+    <!-- ENTERPRISE -->
+    <div class="enterprise-block">
+      <div class="ent-left">
+        <h3>Need something <em>custom?</em></h3>
+        <p>For businesses with 50+ employees, multiple entities, or complex financial structures — talk to our enterprise team about a custom Dalics deployment.</p>
+        <div class="ent-features">
+          <div class="ent-feat">Dedicated account manager</div>
+          <div class="ent-feat">Custom integrations</div>
+          <div class="ent-feat">SLA-backed uptime</div>
+          <div class="ent-feat">On-premise deployment option</div>
+          <div class="ent-feat">SSO & advanced permissions</div>
+          <div class="ent-feat">Quarterly business reviews</div>
+        </div>
+      </div>
+      <div style="flex-shrink:0">
+        <a href="contact.html" class="btn btn-primary">Talk to Sales →</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section class="section" style="background:var(--navy2);border-top:1px solid var(--border)">
+  <div style="max-width:1200px;margin:0 auto;text-align:center">
+    <span class="section-tag">FAQ</span>
+    <h2 class="section-title">Common questions</h2>
+    <div class="faq-list">
+      <div class="faq-item">
+        <button class="faq-q" onclick="toggleFaq(this)">
+          Do I need a credit card to start the free trial?
+          <span class="faq-arrow">+</span>
+        </button>
+        <div class="faq-a">No. All Dalics plans include a 14-day free trial with no credit card required. You'll only be asked for payment details when you decide to continue after the trial ends.</div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q" onclick="toggleFaq(this)">
+          Can I change plans at any time?
+          <span class="faq-arrow">+</span>
+        </button>
+        <div class="faq-a">Yes, you can upgrade or downgrade at any time. Upgrades take effect immediately. Downgrades take effect at the start of your next billing cycle, and we'll prorate any difference.</div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q" onclick="toggleFaq(this)">
+          How does Dalics connect to my financial accounts?
+          <span class="faq-arrow">+</span>
+        </button>
+        <div class="faq-a">Dalics uses Plaid for bank connections (read-only access) and direct OAuth integrations with QuickBooks, Xero, and Stripe. We never store your banking credentials, and all data is encrypted at rest and in transit using AES-256.</div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q" onclick="toggleFaq(this)">
+          Is my financial data secure?
+          <span class="faq-arrow">+</span>
+        </button>
+        <div class="faq-a">Yes. Dalics is SOC 2 Type II certified, uses AES-256 encryption, and undergoes quarterly third-party penetration testing. We never sell your data or use it for any purpose other than powering your dashboard.</div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q" onclick="toggleFaq(this)">
+          What happens to my data if I cancel?
+          <span class="faq-arrow">+</span>
+        </button>
+        <div class="faq-a">You can export all your data at any time in CSV or PDF format. After cancellation, we retain your data for 90 days to allow for reactivation. After 90 days, all data is permanently deleted from our servers.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div style="max-width:1200px;margin:0 auto">
+    <div class="footer-grid">
+      <div class="footer-brand"><div class="logo">Dalics.</div><p>The survival dashboard built for small businesses who want to stay ahead of their numbers — not behind them.</p></div>
+      <div class="footer-col"><h4>Platform</h4><a href="features.html">Features</a><a href="pricing.html">Pricing</a><a href="admin.html">Dashboard</a><a href="#">Integrations</a></div>
+      <div class="footer-col"><h4>Company</h4><a href="about.html">About</a><a href="contact.html">Contact</a><a href="#">Blog</a><a href="#">Careers</a></div>
+      <div class="footer-col"><h4>Legal</h4><a href="#">Privacy Policy</a><a href="#">Terms of Service</a><a href="#">Security</a><a href="#">SOC 2</a></div>
+    </div>
+    <div class="footer-bottom">
+      <p>© 2025 Dalics Technologies Inc. All rights reserved.</p>
+      <p>Built for the builders who don't quit.</p>
+    </div>
+  </div>
+</footer>
+
+<script>
+let annual = false;
+const prices = { starter:[29,22], growth:[79,59], pro:[149,112] };
+
+function toggleBilling() {
+  annual = !annual;
+  document.getElementById('toggleSwitch').classList.toggle('active', annual);
+  ['starter','growth','pro'].forEach(plan => {
+    document.getElementById('price-'+plan).textContent = prices[plan][annual?1:0];
+    document.getElementById('billing-'+plan).textContent = annual ? 'Billed annually' : 'Billed monthly';
+  });
+}
+
+function toggleFaq(btn) {
+  const ans = btn.nextElementSibling;
+  const arrow = btn.querySelector('.faq-arrow');
+  const isOpen = ans.classList.contains('open');
+  document.querySelectorAll('.faq-a').forEach(a => a.classList.remove('open'));
+  document.querySelectorAll('.faq-arrow').forEach(a => a.classList.remove('open'));
+  if (!isOpen) { ans.classList.add('open'); arrow.classList.add('open'); }
+}
+</script>
+</body>
+</html>
